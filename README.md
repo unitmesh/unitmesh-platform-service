@@ -1,6 +1,8 @@
 # UnitMesh Platform Service
 
-`unitmesh-platform-service` is the Developer Platform & Integration service for **UnitMesh** (Global Virtual Banking & Open Payment Infrastructure).
+`unitmesh-platform-service` is the Developer Platform & Integration service for **UnitMesh** (open-source virtual accounting & ledger infrastructure).
+
+> **Important Legal & Non-Cryptocurrency Disclaimer:** UnitMesh is **NOT** a cryptocurrency, coin, token, blockchain, bank, or financial service. It is open-source double-entry virtual accounting software provided "AS IS" under the [MIT License](LICENSE). All units managed by UnitMesh have **zero real-world monetary value**. See [DISCLAIMER.md](DISCLAIMER.md).
 
 ## Responsibilities
 
