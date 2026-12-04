@@ -1,0 +1,13 @@
+spring:
+  liquibase:
+    contexts: ${SPRING_LIQUIBASE_CONTEXTS:required}
+
+management:
+  endpoint:
+    health:
+      show-details: never
+
+logging:
+  level:
+    root: INFO
+    io.unitmesh.platform: INFO

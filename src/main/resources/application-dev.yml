@@ -1,0 +1,12 @@
+spring:
+  liquibase:
+    contexts: ${SPRING_LIQUIBASE_CONTEXTS:required,dev}
+
+management:
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    io.unitmesh.platform: DEBUG

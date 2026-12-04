@@ -1,0 +1,21 @@
+spring:
+  liquibase:
+    contexts: required
+  jpa:
+    hibernate:
+      ddl-auto: validate
+
+unitmesh:
+  platform:
+    api-key-pepper: test-api-key-pepper-secret
+    internal-service-token: test-internal-service-token
+    webhook:
+      worker-enabled: false
+      poll-interval-ms: 60000
+      connect-timeout-ms: 2000
+      read-timeout-ms: 3000
+
+logging:
+  level:
+    io.unitmesh.platform: INFO
+    org.testcontainers: INFO

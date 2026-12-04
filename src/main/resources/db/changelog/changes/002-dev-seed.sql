@@ -1,0 +1,24 @@
+--liquibase formatted sql
+
+--changeset unitmesh:010-dev-sample-project context:dev
+-- Development-only sample project (no secrets or credentials stored in migrations).
+INSERT INTO projects (id, owner_user_id, name, slug, description, status, created_at, updated_at)
+VALUES (
+    '30000000-0000-0000-0000-000000000001',
+    '10000000-0000-0000-0000-000000000002',
+    'UnitMesh Demo Arcade',
+    'unitmesh-demo-arcade',
+    'Local development sample developer project',
+    'ACTIVE',
+    CURRENT_TIMESTAMP(6),
+    CURRENT_TIMESTAMP(6)
+);
+
+INSERT INTO project_permissions (id, project_id, permission_scope, granted_by, created_at)
+VALUES
+    ('30000000-0000-0000-0000-000000000101', '30000000-0000-0000-0000-000000000001', 'accounts:read', '10000000-0000-0000-0000-000000000002', CURRENT_TIMESTAMP(6)),
+    ('30000000-0000-0000-0000-000000000102', '30000000-0000-0000-0000-000000000001', 'accounts:create', '10000000-0000-0000-0000-000000000002', CURRENT_TIMESTAMP(6)),
+    ('30000000-0000-0000-0000-000000000103', '30000000-0000-0000-0000-000000000001', 'balances:read', '10000000-0000-0000-0000-000000000002', CURRENT_TIMESTAMP(6)),
+    ('30000000-0000-0000-0000-000000000104', '30000000-0000-0000-0000-000000000001', 'transfers:create', '10000000-0000-0000-0000-000000000002', CURRENT_TIMESTAMP(6)),
+    ('30000000-0000-0000-0000-000000000105', '30000000-0000-0000-0000-000000000001', 'transactions:read', '10000000-0000-0000-0000-000000000002', CURRENT_TIMESTAMP(6)),
+    ('30000000-0000-0000-0000-000000000106', '30000000-0000-0000-0000-000000000001', 'webhooks:manage', '10000000-0000-0000-0000-000000000002', CURRENT_TIMESTAMP(6));
