@@ -22,6 +22,8 @@
         <nimbus-jose-jwt.version>9.47</nimbus-jose-jwt.version>
         <springdoc.version>2.8.5</springdoc.version>
         <logstash-logback.version>8.0</logstash-logback.version>
+        <openapi-generator.version>7.10.0</openapi-generator.version>
+        <openapi.generator.maven.plugin.skip>false</openapi.generator.maven.plugin.skip>
     </properties>
 
     <dependencies>
@@ -104,6 +106,36 @@
 
     <build>
         <plugins>
+            <plugin>
+                <groupId>org.openapitools</groupId>
+                <artifactId>openapi-generator-maven-plugin</artifactId>
+                <version>${openapi-generator.version}</version>
+                <executions>
+                    <execution>
+                        <id>generate-platform-api-contracts</id>
+                        <goals>
+                            <goal>generate</goal>
+                        </goals>
+                        <configuration>
+                            <skip>${openapi.generator.maven.plugin.skip}</skip>
+                            <inputSpec>${project.basedir}/docs/openapi/openapi.yaml</inputSpec>
+                            <generatorName>spring</generatorName>
+                            <output>${project.build.directory}/generated-sources/openapi</output>
+                            <apiPackage>io.unitmesh.platform.openapi.api</apiPackage>
+                            <modelPackage>io.unitmesh.platform.openapi.model</modelPackage>
+                            <configOptions>
+                                <interfaceOnly>true</interfaceOnly>
+                                <useSpringBoot3>true</useSpringBoot3>
+                                <openApiNullable>false</openApiNullable>
+                                <useTags>true</useTags>
+                                <skipDefaultInterface>true</skipDefaultInterface>
+                                <useBeanValidation>true</useBeanValidation>
+                                <documentationProvider>springdoc</documentationProvider>
+                            </configOptions>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>

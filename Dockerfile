@@ -6,6 +6,7 @@ WORKDIR /build
 COPY pom.xml .
 RUN mvn -B -q dependency:go-offline
 
+COPY docs/openapi/openapi.yaml ./docs/openapi/openapi.yaml
 COPY src ./src
 RUN mvn -B -DskipTests package
 

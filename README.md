@@ -49,6 +49,19 @@ docker build -t ghcr.io/unitmesh/unitmesh-platform-service:1.0.0 .
 
 ## Documentation
 
+- **Live Per-Repo Docs (GitHub Pages)**: [https://unitmesh.github.io/unitmesh-platform-service/](https://unitmesh.github.io/unitmesh-platform-service/)
+- **Interactive Platform API Reference**: [https://unitmesh.github.io/unitmesh-platform-service/api/](https://unitmesh.github.io/unitmesh-platform-service/api/)
+- **Unified UnitMesh API Portal**: [https://unitmesh.github.io/api/](https://unitmesh.github.io/api/)
+- **Authoritative OpenAPI 3.0 Spec**: [`docs/openapi/openapi.yaml`](docs/openapi/openapi.yaml) | [`docs/openapi/openapi.json`](docs/openapi/openapi.json) | [`docs/openapi/codegen-config.yaml`](docs/openapi/codegen-config.yaml)
 - [Runtime Contract](docs/RUNTIME-CONTRACT.md) — ports, environment variables, secrets, database & Liquibase contract, health/readiness probes, and compatibility matrix.
-- OpenAPI 3 UI (when running): `http://localhost:8083/swagger-ui`
-- OpenAPI 3 JSON: `http://localhost:8083/v3/api-docs`
+- Local OpenAPI 3 UI (when running): `http://localhost:8083/swagger-ui`
+- Local OpenAPI 3 JSON/YAML: `http://localhost:8083/v3/api-docs` | `http://localhost:8083/v3/api-docs.yaml`
+
+### OpenAPI Export & Codegen
+```bash
+# Re-export authoritative OpenAPI YAML & JSON from Springdoc
+mvn test -Dtest=OpenApiContractExportTest -Dunitmesh.export-openapi=true -Dopenapi.generator.maven.plugin.skip=true
+
+# Generate Spring Boot 3 contract interfaces/models and verify full test suite + OpenAPI snapshot
+mvn clean test
+```

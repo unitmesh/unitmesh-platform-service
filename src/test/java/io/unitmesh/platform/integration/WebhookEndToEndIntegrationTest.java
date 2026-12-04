@@ -87,7 +87,7 @@ class WebhookEndToEndIntegrationTest extends BasePlatformIntegrationTest {
                         "projectId", projectId,
                         "reference", "TX-001",
                         "amount", "250.00",
-                        "currency", "USD"
+                        "currency", "HTS"
                 )
         );
 
@@ -156,7 +156,7 @@ class WebhookEndToEndIntegrationTest extends BasePlatformIntegrationTest {
                 "payload", Map.of(
                         "projectId", projectId,
                         "amount", "1000.00",
-                        "currency", "USD"
+                        "currency", "HTS"
                 )
         );
 

@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UnitMesh Platform Service — Documentation &amp; API Reference</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --border: #1f2937;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --success: #34d399;
+      --code-bg: #0f172a;
+      --shadow: 0 12px 32px rgba(2, 6, 23, 0.45);
+    }
+    [data-theme="light"] {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --accent-2: #4f46e5;
+      --success: #059669;
+      --code-bg: #f1f5f9;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 700;
+      color: var(--text);
+      font-size: 1.05rem;
+    }
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--accent) 18%, transparent);
+      color: var(--accent);
+      border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+    }
+    .theme-btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.4rem 0.75rem;
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 500;
+    }
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 4rem;
+    }
+    .hero {
+      background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 14%, var(--surface)), color-mix(in srgb, var(--accent-2) 14%, var(--surface)));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 2.4rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 2rem;
+    }
+    .hero h1 {
+      margin: 0 0 0.75rem;
+      font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+      line-height: 1.2;
+    }
+    .hero p {
+      margin: 0 0 1.5rem;
+      color: var(--muted);
+      max-width: 760px;
+      font-size: 1.02rem;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.65rem 1.15rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      text-decoration: none;
+    }
+    .btn:hover { text-decoration: none; border-color: var(--accent); }
+    .btn-primary {
+      background: var(--accent);
+      color: #0b1120;
+      border-color: var(--accent);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 2rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.4rem;
+      box-shadow: var(--shadow);
+    }
+    .card h2, .card h3 {
+      margin-top: 0;
+      margin-bottom: 0.65rem;
+      font-size: 1.1rem;
+    }
+    .card p, .card li { color: var(--muted); font-size: 0.93rem; }
+    .card ul { margin: 0.5rem 0 0; padding-left: 1.2rem; }
+    .section {
+      margin-bottom: 2rem;
+    }
+    .section-title {
+      font-size: 1.35rem;
+      margin: 0 0 1rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.5rem;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.86em;
+      background: var(--code-bg);
+      padding: 0.14rem 0.4rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.2rem;
+      overflow-x: auto;
+      font-size: 0.85rem;
+      line-height: 1.5;
+    }
+    pre code { border: none; padding: 0; background: transparent; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      font-size: 0.9rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+    th { background: var(--surface-2); font-weight: 600; }
+    tr:last-child td { border-bottom: none; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 1.5rem;
+      margin-top: 2.5rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span>UnitMesh Platform Service</span>
+        <span class="badge">v1.0.0 · Port 8083</span>
+      </div>
+      <nav class="nav-links">
+        <a href="./api/">Interactive API Docs</a>
+        <a href="./openapi/openapi.yaml">openapi.yaml</a>
+        <a href="./openapi/openapi.json">openapi.json</a>
+        <a href="https://unitmesh.github.io/">UnitMesh Portal</a>
+        <a href="https://unitmesh.github.io/api/">Unified API Hub</a>
+        <button class="theme-btn" id="themeToggle" type="button">Toggle theme</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Developer Platform, Project JWTs &amp; Signed Webhooks</h1>
+      <p>
+        <code>unitmesh-platform-service</code> owns developer projects, scoped API keys, short-lived RS256 Project JWT
+        issuance &amp; JWKS publication, idempotent outbox event consumption, HMAC-SHA256 webhook delivery with
+        exponential backoff, developer request logs, and platform integration administration.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="./api/">Open Interactive API Reference (Scalar / Swagger)</a>
+        <a class="btn" href="./openapi/openapi.yaml" download="unitmesh-platform-openapi.yaml">Download OpenAPI YAML</a>
+        <a class="btn" href="./openapi/openapi.json" download="unitmesh-platform-openapi.json">Download OpenAPI JSON</a>
+        <a class="btn" href="./RUNTIME-CONTRACT.md">Runtime Contract</a>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <h3>Developer Projects &amp; API Keys</h3>
+        <p>Strict owner isolation (non-owners receive <code>404 PROJECT_NOT_FOUND</code>) and zero-plaintext secret hygiene.</p>
+        <ul>
+          <li>Raw key format: <code>um_live_&lt;prefix&gt;_&lt;random&gt;</code> (shown once, hashed with HMAC-SHA256).</li>
+          <li>Scopes: <code>accounts:read</code>, <code>accounts:create</code>, <code>balances:read</code>, <code>transfers:create</code>, <code>transactions:read</code>, <code>webhooks:manage</code>.</li>
+          <li>Exchange at <code>POST /api/v1/auth/api-key/token</code> for a 5-minute RS256 Project JWT.</li>
+          <li>Public JWKS published at <code>/.well-known/jwks.json</code> and <code>/platform/.well-known/jwks.json</code>.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h3>HMAC-SHA256 Webhook Engine</h3>
+        <p>At-least-once event consumption from Payment outbox with transactional delivery scheduling.</p>
+        <ul>
+          <li>Events: <code>account.created</code>, <code>account.updated</code>, <code>balance.minted</code>, <code>transfer.completed</code>, <code>transfer.failed</code>, <code>currency.created</code>, <code>currency.rate.updated</code>.</li>
+          <li>Signature: <code>X-UnitMesh-Signature: v1=&lt;hex&gt;</code> over <code>"&lt;timestamp&gt;.&lt;eventId&gt;.&lt;rawBody&gt;"</code>.</li>
+          <li>Headers: <code>X-UnitMesh-Signature</code>, <code>X-UnitMesh-Timestamp</code>, <code>X-UnitMesh-Event-Id</code>.</li>
+          <li>Retry schedule: <code>[1m, 5m, 30m, 2h, 12h, 12h, 12h, 12h, 12h]</code>, max 10 attempts, then <code>DEAD_LETTER</code> with manual retry.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h3>Cross-Service Integrations</h3>
+        <p>Authenticated internal REST calls using <code>X-Internal-Service-Token</code> without sharing databases.</p>
+        <ul>
+          <li>Identity Service: validates User JWTs via Identity JWKS (with key rotation refresh) and manages <code>/internal/v1/oauth-clients</code>.</li>
+          <li>Payment Service: provisions <code>APPLICATION</code> accounts via <code>/internal/v1/project-accounts</code>.</li>
+          <li>Consumes outbox events idempotently via <code>POST /internal/v1/events/{eventType}</code>.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Owned Database Schema (<code>unitmesh_platform</code>)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Table</th>
+            <th>Purpose</th>
+            <th>Key Constraints &amp; Indexes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>projects</code></td><td>Developer project metadata &amp; lifecycle status</td><td><code>UNIQUE(slug)</code>, <code>INDEX(owner_user_id)</code></td></tr>
+          <tr><td><code>api_keys</code></td><td>Prefixed &amp; hashed project API credentials</td><td><code>UNIQUE(key_prefix)</code>, FK &rarr; <code>projects</code></td></tr>
+          <tr><td><code>project_permissions</code></td><td>Configured permission scopes per project</td><td><code>UNIQUE(project_id, permission_scope)</code></td></tr>
+          <tr><td><code>webhooks</code></td><td>Endpoint URL, subscribed events JSON, signing secret</td><td>FK &rarr; <code>projects</code>, <code>INDEX(status)</code></td></tr>
+          <tr><td><code>webhook_deliveries</code></td><td>Delivery state machine, attempts, latency &amp; error logs</td><td><code>INDEX(webhook_id, status)</code>, <code>INDEX(status, next_attempt_at)</code></td></tr>
+          <tr><td><code>api_request_logs</code></td><td>Per-project API request &amp; token exchange logs</td><td><code>INDEX(project_id, created_at)</code></td></tr>
+          <tr><td><code>platform_audit_logs</code></td><td>Append-only security &amp; admin governance audit log</td><td><code>INDEX(actor_id, created_at)</code>, <code>INDEX(action, created_at)</code></td></tr>
+          <tr><td><code>consumed_integration_events</code></td><td>Idempotent deduplication ledger for internal events</td><td><code>UNIQUE(event_id)</code></td></tr>
+          <tr><td><code>platform_signing_keys</code></td><td>RS256 signing &amp; verifying keypairs for Project JWKS</td><td><code>UNIQUE(key_id)</code>, <code>INDEX(status)</code></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">OpenAPI 3.0 Code Generation</h2>
+      <p style="color: var(--muted); margin-top: 0;">
+        The authoritative OpenAPI 3.0.1 specification lives at <a href="./openapi/openapi.yaml"><code>docs/openapi/openapi.yaml</code></a>
+        and is snapshot-tested on every build. Server-side Spring Boot 3 interfaces and models are generated automatically via
+        <code>openapi-generator-maven-plugin:7.10.0</code>.
+      </p>
+      <pre><code># 1. Re-export authoritative OpenAPI YAML &amp; JSON from Springdoc
+mvn test -Dtest=OpenApiContractExportTest -Dunitmesh.export-openapi=true -Dopenapi.generator.maven.plugin.skip=true
+
+# 2. Generate Spring Boot 3 contracts &amp; run full test + snapshot drift suite
+mvn clean test
+
+# 3. Generate a TypeScript client SDK (see docs/openapi/codegen-config.yaml)
+npx @openapitools/openapi-generator-cli generate \
+  -i docs/openapi/openapi.yaml \
+  -g typescript-fetch \
+  -o generated/ts-client
+
+# 4. Generate a Java native HTTP client
+npx @openapitools/openapi-generator-cli generate \
+  -i docs/openapi/openapi.yaml \
+  -g java \
+  -o generated/java-client \
+  --additional-properties=library=native,useJakartaEe=true,openApiNullable=false</code></pre>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Runtime Contract Summary</h2>
+      <table>
+        <thead>
+          <tr><th>Aspect</th><th>Value</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>OCI Image</td><td><code>ghcr.io/unitmesh/unitmesh-platform-service:1.0.0</code></td></tr>
+          <tr><td>HTTP Port</td><td><code>8083</code> (override via <code>SERVER_PORT</code>)</td></tr>
+          <tr><td>Health &amp; Probes</td><td><code>/actuator/health</code>, <code>/actuator/health/liveness</code>, <code>/actuator/health/readiness</code>, <code>/actuator/prometheus</code></td></tr>
+          <tr><td>Database</td><td>MySQL 8.0+ InnoDB (<code>unitmesh_platform</code>), Liquibase contexts <code>required</code> / <code>dev</code></td></tr>
+          <tr><td>Orchestrator Scope</td><td>Source code, OCI image &amp; Docker Compose only — Kubernetes, Helm, Kustomize, ArgoCD, and GitOps are not supplied.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <footer>
+      <span>UnitMesh Platform Service · MIT License</span>
+      <span>
+        <a href="https://unitmesh.github.io/">UnitMesh Docs</a> ·
+        <a href="https://unitmesh.github.io/api/">All Service APIs</a> ·
+        <a href="./api/">Platform API Viewer</a>
+      </span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const key = "unitmesh-docs-theme";
+      const root = document.documentElement;
+      const saved = localStorage.getItem(key);
+      if (saved === "light" || saved === "dark") {
+        root.setAttribute("data-theme", saved);
+      }
+      document.getElementById("themeToggle").addEventListener("click", function () {
+        const next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+        root.setAttribute("data-theme", next);
+        localStorage.setItem(key, next);
+      });
+    })();
+  </script>
+</body>
+</html>

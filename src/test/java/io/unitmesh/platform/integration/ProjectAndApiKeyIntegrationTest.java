@@ -285,12 +285,12 @@ class ProjectAndApiKeyIntegrationTest extends BasePlatformIntegrationTest {
                         .header("Authorization", "Bearer " + devJwt)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(Map.of(
-                                "currencyCode", "USD",
+                                "currencyCode", "HTS",
                                 "accountName", "SaaS Treasury"
                         ))))
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.data.accountType").value("APPLICATION"))
-                .andExpect(jsonPath("$.data.currencyCode").value("USD"))
+                .andExpect(jsonPath("$.data.currencyCode").value("HTS"))
                 .andExpect(jsonPath("$.data.availableBalance").value("0.00"));
 
         mockMvc.perform(get("/api/v1/projects/" + projectId + "/accounts")

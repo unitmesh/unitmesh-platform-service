@@ -2,7 +2,10 @@
 .gitignore
 .github
 target/
-docs/
+docs/*
+!docs/openapi
+docs/openapi/*
+!docs/openapi/openapi.yaml
 README.md
 *.md
 .env*

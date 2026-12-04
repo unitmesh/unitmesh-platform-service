@@ -1,0 +1,62 @@
+# OpenAPI Generator configuration reference for UnitMesh Platform Service
+# Authoritative OpenAPI 3.0.1 spec: docs/openapi/openapi.yaml
+#
+# Server-side Spring Boot 3 interface codegen is executed automatically during
+# `mvn generate-sources` / `mvn test` via `org.openapitools:openapi-generator-maven-plugin:7.10.0`.
+
+spec: docs/openapi/openapi.yaml
+openApiGeneratorVersion: "7.10.0"
+
+generators:
+  spring-server-contracts:
+    generatorName: spring
+    outputDir: target/generated-sources/openapi
+    additionalProperties:
+      apiPackage: io.unitmesh.platform.openapi.api
+      modelPackage: io.unitmesh.platform.openapi.model
+      interfaceOnly: true
+      useSpringBoot3: true
+      openApiNullable: false
+      useTags: true
+      skipDefaultInterface: true
+      useBeanValidation: true
+      documentationProvider: springdoc
+
+  typescript-client:
+    generatorName: typescript-fetch
+    outputDir: generated/ts-client
+    additionalProperties:
+      npmName: "@unitmesh/platform-openapi-client"
+      npmVersion: "1.0.0"
+      supportsES6: true
+      typescriptThreePlus: true
+      withInterfaces: true
+      useSingleRequestParameter: true
+      stringEnums: true
+    cliCommand: >-
+      npx @openapitools/openapi-generator-cli generate
+      -i docs/openapi/openapi.yaml
+      -g typescript-fetch
+      -o generated/ts-client
+      --additional-properties=npmName=@unitmesh/platform-openapi-client,npmVersion=1.0.0,supportsES6=true,typescriptThreePlus=true,withInterfaces=true,stringEnums=true
+
+  java-client:
+    generatorName: java
+    outputDir: generated/java-client
+    additionalProperties:
+      library: native
+      groupId: io.unitmesh
+      artifactId: unitmesh-platform-client
+      artifactVersion: "1.0.0"
+      apiPackage: io.unitmesh.platform.client.api
+      modelPackage: io.unitmesh.platform.client.model
+      invokerPackage: io.unitmesh.platform.client
+      useJakartaEe: true
+      openApiNullable: false
+      dateLibrary: java8
+    cliCommand: >-
+      npx @openapitools/openapi-generator-cli generate
+      -i docs/openapi/openapi.yaml
+      -g java
+      -o generated/java-client
+      --additional-properties=library=native,useJakartaEe=true,openApiNullable=false,apiPackage=io.unitmesh.platform.client.api,modelPackage=io.unitmesh.platform.client.model

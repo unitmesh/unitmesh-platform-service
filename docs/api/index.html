@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UnitMesh Platform Service — Interactive API Reference</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swagger-ui-dist@5/swagger-ui.css" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0b1120;
+      color: #f1f5f9;
+    }
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding: 0.75rem 1.25rem;
+      background: #0f172a;
+      border-bottom: 1px solid #1e293b;
+    }
+    .toolbar-left, .toolbar-right {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+    .title {
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: #f8fafc;
+      margin-right: 0.4rem;
+    }
+    .pill-group {
+      display: inline-flex;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 2px;
+    }
+    .pill-btn {
+      border: none;
+      background: transparent;
+      color: #cbd5e1;
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pill-btn.active {
+      background: #38bdf8;
+      color: #0b1120;
+    }
+    .action-link {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.38rem 0.72rem;
+      border-radius: 7px;
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: #e2e8f0;
+      font-size: 0.82rem;
+      font-weight: 500;
+      text-decoration: none;
+    }
+    .action-link:hover {
+      border-color: #38bdf8;
+      color: #38bdf8;
+    }
+    #scalar-container {
+      min-height: calc(100vh - 56px);
+    }
+    #swagger-container {
+      display: none;
+      min-height: calc(100vh - 56px);
+      background: #ffffff;
+    }
+  </style>
+</head>
+<body>
+  <header class="toolbar">
+    <div class="toolbar-left">
+      <span class="title">UnitMesh Platform Service API</span>
+      <div class="pill-group" role="tablist" aria-label="API Viewer Switcher">
+        <button id="btnScalar" class="pill-btn active" type="button" role="tab" aria-selected="true">Scalar</button>
+        <button id="btnSwagger" class="pill-btn" type="button" role="tab" aria-selected="false">Swagger UI</button>
+      </div>
+    </div>
+    <div class="toolbar-right">
+      <a class="action-link" href="../openapi/openapi.yaml" download="unitmesh-platform-openapi.yaml">Download YAML</a>
+      <a class="action-link" href="../openapi/openapi.json" download="unitmesh-platform-openapi.json">Download JSON</a>
+      <a class="action-link" href="../">Service Docs</a>
+      <a class="action-link" href="https://unitmesh.github.io/api/">All UnitMesh APIs</a>
+    </div>
+  </header>
+
+  <main>
+    <div id="scalar-container">
+      <script
+        id="api-reference"
+        data-url="../openapi/openapi.yaml"
+        data-configuration='{"theme":"kepler","layout":"modern","darkMode":true}'
+      ></script>
+    </div>
+    <div id="swagger-container"></div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@scalar/api-reference"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swagger-ui-dist@5/swagger-ui-bundle.js"></script>
+  <script>
+    (function () {
+      const btnScalar = document.getElementById("btnScalar");
+      const btnSwagger = document.getElementById("btnSwagger");
+      const scalarEl = document.getElementById("scalar-container");
+      const swaggerEl = document.getElementById("swagger-container");
+      let swaggerMounted = false;
+
+      function showScalar() {
+        btnScalar.classList.add("active");
+        btnScalar.setAttribute("aria-selected", "true");
+        btnSwagger.classList.remove("active");
+        btnSwagger.setAttribute("aria-selected", "false");
+        scalarEl.style.display = "block";
+        swaggerEl.style.display = "none";
+      }
+
+      function showSwagger() {
+        btnSwagger.classList.add("active");
+        btnSwagger.setAttribute("aria-selected", "true");
+        btnScalar.classList.remove("active");
+        btnScalar.setAttribute("aria-selected", "false");
+        scalarEl.style.display = "none";
+        swaggerEl.style.display = "block";
+
+        if (!swaggerMounted && window.SwaggerUIBundle) {
+          window.SwaggerUIBundle({
+            url: "../openapi/openapi.yaml",
+            dom_id: "#swagger-container",
+            deepLinking: true,
+            presets: [
+              window.SwaggerUIBundle.presets.apis
+            ]
+          });
+          swaggerMounted = true;
+        }
+      }
+
+      btnScalar.addEventListener("click", showScalar);
+      btnSwagger.addEventListener("click", showSwagger);
+
+      if (new URLSearchParams(window.location.search).get("viewer") === "swagger") {
+        showSwagger();
+      }
+    })();
+  </script>
+</body>
+</html>
